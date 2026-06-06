@@ -1,0 +1,2 @@
+const toast=document.getElementById('toast');
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{const v=btn.dataset.copy;try{await navigator.clipboard.writeText(v)}catch(e){const i=document.createElement('input');i.value=v;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove()}toast.textContent='Скопировано: '+v;toast.classList.add('show');clearTimeout(window.__t);window.__t=setTimeout(()=>toast.classList.remove('show'),2200)}));
